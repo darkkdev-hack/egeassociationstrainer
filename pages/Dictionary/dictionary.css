@@ -29,7 +29,7 @@ body {
     min-height: 76px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     gap: 30px;
 }
 
@@ -65,14 +65,6 @@ body {
 .dictionary-intro {
     padding: 75px 0 65px;
     background: #edf4ed;
-}
-
-.eyebrow {
-    margin-bottom: 14px;
-    color: #548363;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
 }
 
 .dictionary-intro h1 {

@@ -129,7 +129,7 @@ function checkAnswer() {
         resultMessage.textContent = "Верно! Отличная работа.";
         resultMessage.className = "result-message success";
     } else {
-        resultMessage.textContent = "Не совсем правильно. Запомни верное написание.";
+        resultMessage.textContent = "Неверно. Правильное написание:";
         resultMessage.className = "result-message error";
     }
 

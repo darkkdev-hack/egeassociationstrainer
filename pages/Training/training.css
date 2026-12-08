@@ -58,14 +58,6 @@ body {
     background: #edf4ed;
 }
 
-.eyebrow {
-    margin-bottom: 14px;
-    color: #548363;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
 .training-intro h1 {
     margin-bottom: 16px;
     font-size: clamp(32px, 5vw, 48px);
@@ -103,15 +95,6 @@ body {
 
 .task-heading h2 {
     font-size: 27px;
-}
-
-.task-type {
-    padding: 7px 13px;
-    border-radius: 20px;
-    background: #edf4ed;
-    color: #548363;
-    font-size: 12px;
-    font-weight: 700;
 }
 
 /* Карточка слова */
