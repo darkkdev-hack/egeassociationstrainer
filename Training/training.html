@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тренировка — Словарь ассоциаций</title>
+    <link rel="stylesheet" href="training.css">
+    <script src="training.js" defer></script>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-content">
+            <nav class="navigation">
+                <a href="../../index.html">Главная</a>
+                <a href="../Dictionary/dictionary.html">Словарь</a>
+                <a href="training.html" class="active">Тренировка</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="training-intro">
+            <div class="container">
+                <p class="eyebrow">ПРОВЕРЬ СЕБЯ</p>
+                <h1>Тренировка</h1>
+                <p class="intro-text">
+                    Проверь, насколько хорошо ты запомнил правописание
+                    слов с помощью ассоциаций.
+                </p>
+            </div>
+        </section>
+
+        <section class="task-section">
+            <div class="container">
+
+                <div class="task-heading">
+                    <div>
+                        <p class="task-label">ПРАКТИКА</p>
+                        <h2>Вставь пропущенную букву</h2>
+                    </div>
+                    <span class="task-type">Одно слово</span>
+                </div>
+
+                <div class="word-card">
+                    <p class="word-hint">Как пишется это слово?</p>
+
+                    <div class="word-display" id="wordDisplay">
+                        <!-- Слово появится здесь -->
+                    </div>
+
+                    <div class="answer-section">
+                        <label for="answerInput">Твой ответ</label>
+
+                        <input
+                            type="text"
+                            id="answerInput"
+                            maxlength="1"
+                            placeholder="Введи одну букву"
+                            autocomplete="off"
+                        >
+
+                        <button class="button button-primary" id="checkButton">
+                            Проверить
+                        </button>
+                    </div>
+
+                    <div class="result-box" id="resultBox" aria-live="polite">
+                        <p class="result-message" id="resultMessage"></p>
+                        <p class="correct-word" id="correctWord"></p>
+                        <p class="association" id="association"></p>
+                    </div>
+                </div>
+
+                <div class="next-section">
+                    <button class="button button-secondary" id="nextButton" disabled>
+                        Следующее слово
+                    </button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <a href="../../index.html" class="logo">2026 Родион.</a>
+            <p>Запоминай слова легче и интереснее.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
