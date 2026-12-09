@@ -66,7 +66,7 @@ body {
 .navigation a {
     color: var(--muted);
     text-decoration: none;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
     transition: color 0.2s;
 }
@@ -81,7 +81,7 @@ body {
 .hero {
     display: grid;
     grid-template-columns: 1.15fr 0.85fr;
-    align-items: right;
+    align-items: start;
     gap: 70px;
     padding-top: 105px;
     padding-bottom: 115px;
@@ -159,37 +159,16 @@ h1 span {
     box-shadow: 0 15px 45px rgba(30, 70, 45, 0.06);
 }
 
-.card-label,
-.association-label {
-    color: var(--muted);
-    font-size: 10px;
+.card-label {
+    color: var(--green);
+    font-size: 16px;
     font-weight: 800;
     letter-spacing: 1.5px;
 }
 
-.word {
-    color: var(--green-dark);
-    font-size: 25px;
-    font-weight: 800;
-    margin-top: 22px;
-    letter-spacing: -0.5px;
-}
-
-.card-divider {
-    height: 1px;
-    background: #e9eee9;
-    margin: 25px 0;
-}
-
-.association {
-    font-size: 22px;
-    font-weight: 700;
-    margin-top: 9px;
-}
-
 .card-note {
     color: var(--muted);
-    font-size: 12px;
+    font-size: 14px;
     margin-top: 14px;
 }
 

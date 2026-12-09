@@ -21,7 +21,7 @@ const words = [
         word: "колоссальный",
         display: "кол_ссальный",
         missing: "о",
-        association: "Колос сала"
+        association: "Колят осы сало"
     },
     {
         word: "корифей",
