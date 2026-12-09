@@ -1,32 +1,32 @@
 const words = [
     {
         word: "винегрет",
-        display: "в_негрет",
-        missing: "и",
+        display: "вин_грет",
+        missing: "е",
         association: "Вино не греть"
     },
     {
         word: "эстакада",
-        display: "_стакада",
-        missing: "э",
+        display: "эст_када",
+        missing: "а",
         association: "Это для ста кадров"
     },
     {
         word: "пессимист",
-        display: "песс_мист",
-        missing: "и",
+        display: "п_ссимист",
+        missing: "е",
         association: "Пёс по кличке Сим"
     },
     {
         word: "колоссальный",
-        display: "кол_ссальный",
+        display: "к_лоссальный",
         missing: "о",
         association: "Колят осы сало"
     },
     {
         word: "корифей",
-        display: "кор_фей",
-        missing: "и",
+        display: "к_рифей",
+        missing: "о",
         association: "Кора и феи"
     },
     {
@@ -37,14 +37,14 @@ const words = [
     },
     {
         word: "диспетчер",
-        display: "дисп_тчер",
-        missing: "е",
+        display: "д_спетчер",
+        missing: "и",
         association: "Диск петь вечером не должен"
     },
     {
         word: "антресоли",
-        display: "антрес_ли",
-        missing: "о",
+        display: "антр_соли",
+        missing: "е",
         association: "Треть соли"
     },
     {
@@ -52,6 +52,42 @@ const words = [
         display: "аб_туриент",
         missing: "и",
         association: "А бита — у Риты!"
+    },
+    {
+        word: "прецедент",
+        display: "пр_цедент",
+        missing: "е",
+        association: "В пресном цехе случился прецедент"
+    },
+    {
+        word: "палисадник",
+        display: "п_лисадник",
+        missing: "а",
+        association: "Палка и сад = палисадник"
+    },
+    {
+        word: "наваждение",
+        display: "нав_ждение",
+        missing: "а",
+        association: "На важный день я оставил наваждение"
+    },
+    {
+        word: "компетентный",
+        display: "комп_тентный",
+        missing: "е",
+        association: "Команда петь некомпетентна"
+    },
+    {
+        word: "привилегия",
+        display: "прив_легия",
+        missing: "и",
+        association: "При вилках только те, у кого есть привилегии"
+    },
+    {
+        word: "сувенир",
+        display: "сув_нир",
+        missing: "е",
+        association: "Суду Веня подарил сувенир"
     }
 ];
 
@@ -68,6 +104,7 @@ const association = document.getElementById("association");
 let currentWord = null;
 let wordOrder = [];
 let currentIndex = 0;
+let correctAnswers = 0;
 let isChecked = false;
 
 function shuffleArray(array) {
@@ -87,9 +124,6 @@ function prepareWords() {
 }
 
 function showWord() {
-    if (currentIndex >= wordOrder.length) {
-        prepareWords();
-    }
 
     currentWord = wordOrder[currentIndex];
 
@@ -126,10 +160,12 @@ function checkAnswer() {
     isChecked = true;
 
     if (userAnswer === currentWord.missing) {
-        resultMessage.textContent = "Верно! Отличная работа.";
-        resultMessage.className = "result-message success";
+    correctAnswers++;
+    
+    resultMessage.textContent = "Верно! Отличная работа.";
+    resultMessage.className = "result-message success";
     } else {
-        resultMessage.textContent = "Неверно. Правильное написание:";
+        resultMessage.textContent = "Не совсем правильно. Запомни верное написание.";
         resultMessage.className = "result-message error";
     }
 
@@ -143,11 +179,62 @@ function checkAnswer() {
     nextButton.disabled = false;
 }
 
+function finishTraining() {
+    wordDisplay.textContent = "Тренировка завершена!";
+    document.querySelector(".word-hint").style.display = "none";
+
+    answerInput.style.display = "none";
+    document.querySelector(".answer-section label").style.display = "none";
+    checkButton.style.display = "none";
+    nextButton.style.display = "none";
+
+    document.querySelector('label[for="answerInput"]').style.display = "";
+
+    const total = wordOrder.length;
+    const percentage = Math.round((correctAnswers / total) * 100);
+
+    resultBox.classList.add("visible");
+
+    resultMessage.textContent = "Все слова пройдены!";
+    
+    resultMessage.className = "result-message success";
+
+    correctWord.textContent = `Результат: ${correctAnswers} из ${total} верно (${percentage}%)`;
+    association.textContent = "";
+
+    const restartButton = document.createElement("button");
+
+    restartButton.textContent = "Пройти заново";
+    restartButton.className = "button button-primary restart-button";
+
+    restartButton.addEventListener("click", function() {
+        restartButton.remove();
+
+        answerInput.style.display = "";
+        document.querySelector(".answer-section label").style.display = "";
+        document.querySelector(".word-hint").style.display = "";
+        document.querySelector('label[for="answerInput"]').style.display = "";
+        checkButton.style.display = "";
+        nextButton.style.display = "";
+
+        correctAnswers = 0;
+        prepareWords();
+        showWord();
+    });
+
+    resultBox.appendChild(restartButton);
+}
+
 function nextWord() {
     if (!isChecked) return;
 
     currentIndex++;
-    showWord();
+
+    if (currentIndex >= wordOrder.length) {
+        finishTraining();
+    } else {
+        showWord();
+    }
 }
 
 checkButton.addEventListener("click", checkAnswer);

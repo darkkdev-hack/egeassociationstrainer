@@ -126,7 +126,7 @@ body {
 .answer-section {
     max-width: 420px;
     margin: 0 auto;
-    text-align: left;
+    text-align: center;
 }
 
 .answer-section label {
@@ -201,7 +201,7 @@ body {
     padding: 20px;
     border-radius: 12px;
     background: #f3f7f3;
-    text-align: left;
+    text-align: center;
 }
 
 .result-box.visible {
@@ -296,4 +296,63 @@ body {
         flex-direction: column;
         text-align: center;
     }
+}
+
+/* Итоговый экран */
+
+.word-card:has(.result-box.visible) {
+    padding-top: 45px;
+    padding-bottom: 45px;
+}
+
+.result-box:has(.next-button) {
+    max-width: 550px;
+    margin: 25px auto 0;
+    padding: 28px;
+    border: 1px solid #e1eae1;
+    border-radius: 14px;
+    background: #f3f7f3;
+    text-align: center;
+}
+
+.result-box:has(.next-button) .result-message {
+    margin-bottom: 12px;
+    font-size: 19px;
+}
+
+.result-box:has(.next-button) .correct-word {
+    margin-bottom: 20px;
+    font-size: 15px;
+    font-weight: 500;
+    color: #68766d;
+}
+
+.result-box:has(.next-button) .next-button {
+    margin-top: 5px;
+}
+
+.restart-button {
+    width: auto;
+    min-width: 190px;
+    margin-top: 15px;
+}
+
+/* Оформление итогового результата */
+
+.result-box:has(.next-button) {
+    text-align: center;
+}
+
+.result-box:has(.next-button) .result-message {
+    margin-bottom: 5px;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.result-box:has(.next-button) .correct-word {
+    margin-bottom: 20px;
+    color: #315d43;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.3;
 }
