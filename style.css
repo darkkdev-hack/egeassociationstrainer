@@ -257,37 +257,23 @@ h2 {
     padding: 55px;
     margin-bottom: 100px;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
+    text-align: center;
     align-items: center;
     gap: 40px;
 }
 
 .about-content {
     max-width: 650px;
+    width: 100%;
+    text-align: center;
 }
 
 .about-content p {
     color: #64746a;
     font-size: 14px;
     margin-top: 17px;
-}
-
-.about-number {
-    text-align: center;
-    min-width: 160px;
-}
-
-.about-number span {
-    color: var(--green);
-    font-size: 70px;
-    line-height: 1;
-    font-weight: 800;
-}
-
-.about-number p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-top: 10px;
+    text-align: justify;
 }
 
 /* Подвал */
@@ -359,7 +345,7 @@ h2 {
 
     .about {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: center;
     }
 
     .about-number {

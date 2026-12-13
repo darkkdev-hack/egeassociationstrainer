@@ -45,7 +45,7 @@ const words = [
         word: "антресоли",
         display: "антр_соли",
         missing: "е",
-        association: "Треть соли"
+        association: "На антресолях лежит треть соли"
     },
     {
         word: "абитуриент",
@@ -165,7 +165,7 @@ function checkAnswer() {
     resultMessage.textContent = "Верно! Отличная работа.";
     resultMessage.className = "result-message success";
     } else {
-        resultMessage.textContent = "Не совсем правильно. Запомни верное написание.";
+        resultMessage.textContent = "Не верно. Правильное написание:";
         resultMessage.className = "result-message error";
     }
 
@@ -188,18 +188,17 @@ function finishTraining() {
     checkButton.style.display = "none";
     nextButton.style.display = "none";
 
-    document.querySelector('label[for="answerInput"]').style.display = "";
-
     const total = wordOrder.length;
     const percentage = Math.round((correctAnswers / total) * 100);
 
     resultBox.classList.add("visible");
 
     resultMessage.textContent = "Все слова пройдены!";
-    
     resultMessage.className = "result-message success";
 
-    correctWord.textContent = `Результат: ${correctAnswers} из ${total} верно (${percentage}%)`;
+    correctWord.textContent =
+        `Результат: ${correctAnswers} из ${total} верно (${percentage}%)`;
+
     association.textContent = "";
 
     const restartButton = document.createElement("button");
@@ -213,7 +212,6 @@ function finishTraining() {
         answerInput.style.display = "";
         document.querySelector(".answer-section label").style.display = "";
         document.querySelector(".word-hint").style.display = "";
-        document.querySelector('label[for="answerInput"]').style.display = "";
         checkButton.style.display = "";
         nextButton.style.display = "";
 
