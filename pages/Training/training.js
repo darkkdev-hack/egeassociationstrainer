@@ -180,18 +180,29 @@ function checkAnswer() {
 }
 
 function finishTraining() {
+    console.log("1. Функция запущена");
+    
+    console.log("wordDisplay:", document.getElementById("wordDisplay"));
+    console.log("word-hint:", document.querySelector(".word-hint"));
+    console.log("answerInput:", document.getElementById("answerInput"));
+    console.log("label:", document.querySelector(".answer-section label"));
+
     wordDisplay.textContent = "Тренировка завершена!";
-    document.querySelector(".word-hint").style.display = "none";
 
     answerInput.style.display = "none";
     document.querySelector(".answer-section label").style.display = "none";
     checkButton.style.display = "none";
     nextButton.style.display = "none";
 
+    console.log("2. Элементы скрыты");
+
     const total = wordOrder.length;
     const percentage = Math.round((correctAnswers / total) * 100);
 
     resultBox.classList.add("visible");
+
+    console.log("3. К resultBox добавлен класс visible");
+    console.log("Классы resultBox:", resultBox.className);
 
     resultMessage.textContent = "Все слова пройдены!";
     resultMessage.className = "result-message success";
@@ -200,6 +211,9 @@ function finishTraining() {
         `Результат: ${correctAnswers} из ${total} верно (${percentage}%)`;
 
     association.textContent = "";
+    association.style.display = "none";
+
+    console.log("4. Текст результата добавлен");
 
     const restartButton = document.createElement("button");
 
@@ -211,16 +225,20 @@ function finishTraining() {
 
         answerInput.style.display = "";
         document.querySelector(".answer-section label").style.display = "";
-        document.querySelector(".word-hint").style.display = "";
         checkButton.style.display = "";
         nextButton.style.display = "";
 
         correctAnswers = 0;
+        
+        association.style.display = "";
+
         prepareWords();
         showWord();
     });
 
     resultBox.appendChild(restartButton);
+
+    console.log("5. Кнопка добавлена");
 }
 
 function nextWord() {
