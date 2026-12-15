@@ -29,7 +29,20 @@ body {
     min-height: 76px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    color: var(--text);
+    font-size: 21px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -0.8px;
+}
+
+.logo span {
+    color: var(--green);
 }
 
 .navigation {
@@ -272,9 +285,10 @@ body {
 
 .logo {
     color: var(--text);
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 800;
     text-decoration: none;
+    letter-spacing: -0.8px;
 }
 
 .footer p {
@@ -286,8 +300,11 @@ body {
 
 @media (max-width: 550px) {
     .header-content {
-        justify-content: center;
-        padding: 18px 0;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        padding: 15px 0;
+        gap: 12px;
     }
 
     .navigation {
