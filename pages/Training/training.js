@@ -3,7 +3,7 @@ const words = [
         word: "винегрет",
         display: "вин_грет",
         missing: "е",
-        association: "Вино не греть"
+        association: "Вино некогда греть для винегрета"
     },
     {
         word: "эстакада",
@@ -15,7 +15,7 @@ const words = [
         word: "пессимист",
         display: "п_ссимист",
         missing: "е",
-        association: "Пёс по кличке Сим"
+        association: "Пёс по кличке Сим — пессимист"
     },
     {
         word: "колоссальный",
@@ -39,7 +39,7 @@ const words = [
         word: "диспетчер",
         display: "д_спетчер",
         missing: "и",
-        association: "Диск петь вечером не должен"
+        association: "Диск вечерний петь не должен"
     },
     {
         word: "антресоли",
@@ -81,13 +81,43 @@ const words = [
         word: "привилегия",
         display: "прив_легия",
         missing: "и",
-        association: "При вилках только те, у кого есть привилегии"
+        association: "Примут вилки только те, у кого есть привилегии"
     },
     {
         word: "сувенир",
         display: "сув_нир",
         missing: "е",
         association: "Суду Веня подарил сувенир"
+    },
+    {
+        word: "апелляция",
+        display: "ап_лляция",
+        missing: "е",
+        association: "На апелляции я пел, а не лясы точил"
+    },
+    {
+        word: "оранжерея",
+        display: "оранж_рея",
+        missing: "е",
+        association: "О, раньше оранжерея была жёлтой!"
+    },
+    {
+        word: "иждивенец",
+        display: "ижд_венец",
+        missing: "и",
+        association: "Иждивенец дивно живёт у немцев"
+    },
+    {
+        word: "перила",
+        display: "п_рила",
+        missing: "е",
+        association: "На перилах лежат перья и ласты"
+    },
+    {
+        word: "утрамбовать",
+        display: "утр_мбовать",
+        missing: "а",
+        association: "Раму нужно больше утрамбовать"
     }
 ];
 

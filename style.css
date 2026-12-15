@@ -43,7 +43,8 @@ body {
     min-height: 76px;
     display: flex;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 20px;
 }
 
 .logo {
@@ -333,9 +334,11 @@ h2 {
 
 @media (max-width: 550px) {
     .header-content {
-        flex-direction: column;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
         padding: 15px 0;
-        gap: 13px;
+        gap: 12px;
     }
 
     .navigation {
